@@ -132,7 +132,9 @@ class TestRealContent(BuildTestCase):
         self.assertIn('href="mailto:nwc@iitrpr.ac.in"', html)
         self.assertIn('#<span lang="hi">समरस्यम्</span>2026', html)
         self.assertIn("#NationalWellbeingConclave", html)
-        self.assertIn("Designed and developed by <strong>SAC Team</strong>", html)
+        self.assertIn('Designed and developed by <a class="site-footer__credit-link" href="https://singhgnoor.github.io/" '
+                      'target="_blank" rel="noopener noreferrer"><strong>Gurnoor Singh</strong>', html)
+        self.assertNotIn("SAC Team", html)
         # relative paths only; external links are the socials, maps and iitrpr.ac.in, all in new tabs
         self.assertNotIn('href="/', html)
         self.assertNotIn('src="/', html)
@@ -233,7 +235,6 @@ class TestRealContent(BuildTestCase):
         self.assertEqual(self.run_build(), 0, self.log)
         html = self.page()
         self.assertIn('<meta name="author" content="Gurnoor Singh">', html)
-        self.assertIn("<strong>SAC Team</strong> &middot; <strong>Gurnoor Singh</strong>", html)
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         graph = json.loads(m.group(1))["@graph"]
         event, page = graph[0], graph[1]
@@ -249,7 +250,8 @@ class TestRealContent(BuildTestCase):
         names = {n["name"] for n in graph if n["@type"] == "Person"}
         self.assertIn("Pralhad Joshi", names)
         self.assertNotIn("Syed Ekram Rizwi", m.group(1))  # held back
-        self.assertEqual([a["name"] for a in page["author"]], ["SAC Team", "Gurnoor Singh"])
+        self.assertEqual(page["author"], [{"@type": "Person", "name": "Gurnoor Singh",
+                                           "url": "https://singhgnoor.github.io/"}])
         self.assertNotIn("application/ld+json", self.page("404.html"))
 
     def test_html_is_well_formed_with_unique_ids_and_valid_references(self):

@@ -224,6 +224,7 @@ SCHEMA = {
     "emergency": [{"service": TEXT, "number": TEXT, "icon": Enum(*EMERGENCY_ICONS)}],
     "footer": {
         "credit": OPT_TEXT, "creditName": OPT_TEXT, "creditPerson": Opt(OPT_TEXT),
+        "creditUrl": Opt(OPT_TEXT),
         "institute": {"namePunjabi": OPT_TEXT, "nameHindi": OPT_TEXT, "nameEnglish": TEXT, "address": OPT_TEXT,
                       "siteLabel": TEXT, "siteUrl": TEXT, "sealWhite": OPT_TEXT},
         "socials": [{"platform": Enum(*SOCIAL_PLATFORMS), "label": TEXT, "url": TEXT}],
@@ -1159,6 +1160,8 @@ class Renderer:
         credit = ""
         if f["credit"]:
             names = [self.el("strong", self.text(n)) for n in (f["creditName"], f.get("creditPerson")) if n]
+            if f.get("creditPerson") and f.get("creditUrl"):  # the person's name links to their site, new tab
+                names[-1] = self.external(f["creditUrl"], names[-1], "site-footer__credit-link")
             credit = '<p class="site-footer__credit">%s%s</p>' % (
                 self.text(f["credit"]), (" " + " &middot; ".join(names)) if names else "")
         hashtags = " ".join(self.el("span", self.text(h)) for h in (ev["hashtagDevanagari"], ev["hashtag"]) if h)
@@ -1272,7 +1275,10 @@ class Renderer:
         }
         authors = [{"@type": "Organization", "name": f["creditName"]}] if f["creditName"] else []
         if f.get("creditPerson"):
-            authors.append({"@type": "Person", "name": f["creditPerson"]})
+            author = {"@type": "Person", "name": f["creditPerson"]}
+            if f.get("creditUrl"):
+                author["url"] = f["creditUrl"]
+            authors.append(author)
         page = {"@type": "WebPage", "@id": page_id, "url": self.canonical,
                 "name": "%s · %s · IIT Ropar" % (ev["nameLatin"], ev["nameFull"]),
                 "inLanguage": "hi" if self.lang == "hi" else "en", "about": {"@id": event_id},

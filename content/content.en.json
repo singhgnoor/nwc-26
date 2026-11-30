@@ -1010,8 +1010,9 @@
   ],
   "footer": {
     "credit": "Designed and developed by",
-    "creditName": "SAC Team",
+    "creditName": null,
     "creditPerson": "Gurnoor Singh",
+    "creditUrl": "https://singhgnoor.github.io/",
     "institute": {
       "namePunjabi": "ਭਾਰਤੀ ਤਕਨਾਲੋਜੀ ਸੰਸਥਾ ਰੋਪੜ",
       "nameHindi": "भारतीय प्रौद्योगिकी संस्थान रोपड़",
