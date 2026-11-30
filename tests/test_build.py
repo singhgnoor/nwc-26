@@ -229,6 +229,29 @@ class TestRealContent(BuildTestCase):
         self.assertEqual(self.run_build(check_only=True), 0, self.log)
         self.assertFalse(os.path.exists(os.path.join(self.root, "site")))
 
+    def test_structured_data_and_author(self):
+        self.assertEqual(self.run_build(), 0, self.log)
+        html = self.page()
+        self.assertIn('<meta name="author" content="Gurnoor Singh">', html)
+        self.assertIn("<strong>SAC Team</strong> &middot; <strong>Gurnoor Singh</strong>", html)
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        graph = json.loads(m.group(1))["@graph"]
+        event, page = graph[0], graph[1]
+        self.assertEqual(event["@type"], "Event")
+        self.assertEqual(event["startDate"], "2026-12-06T09:30:00+05:30")
+        self.assertEqual(event["endDate"], "2026-12-07T14:00:00+05:30")
+        self.assertEqual(event["eventStatus"], "https://schema.org/EventScheduled")
+        self.assertNotIn("offers", event)  # attendance is by invitation
+        self.assertIn("Attendance is by invitation.", event["description"])
+        self.assertEqual(event["location"]["address"]["addressCountry"], "IN")
+        self.assertEqual(event["superEvent"]["name"], "National Wellbeing Conclave")
+        self.assertTrue(all(s["@type"] == "Event" for s in event["subEvent"]))
+        names = {n["name"] for n in graph if n["@type"] == "Person"}
+        self.assertIn("Pralhad Joshi", names)
+        self.assertNotIn("Syed Ekram Rizwi", m.group(1))  # held back
+        self.assertEqual([a["name"] for a in page["author"]], ["SAC Team", "Gurnoor Singh"])
+        self.assertNotIn("application/ld+json", self.page("404.html"))
+
     def test_html_is_well_formed_with_unique_ids_and_valid_references(self):
         self.assertEqual(self.run_build(), 0, self.log)
         for rel in ("index.html", "404.html"):

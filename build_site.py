@@ -91,7 +91,9 @@ PLACEHOLDER_PATTERNS = (
     (re.compile(r">\s*(?:Designation|Institution)\s*<"), "a bare Designation/Institution label"),
     (re.compile(r"""\b(?:href|src|srcset)\s*=\s*(?:""|''|"#"|'#')"""), "an empty href/src"),
     (re.compile(r"""href\s*=\s*["']\s*javascript:""", re.I), "a javascript: link"),
-    (re.compile(r"<script(?![^>]*\bsrc=)", re.I), "an inline <script> (blocked by the CSP)"),
+    # JSON-LD is a data block, never executed, so the CSP does not apply to it
+    (re.compile(r'<script(?![^>]*\bsrc=)(?! type="application/ld\+json">)', re.I),
+     "an inline <script> (blocked by the CSP)"),
     (re.compile(r"<style", re.I), "an inline <style> (blocked by the CSP)"),
     (re.compile(r"""\sstyle\s*=""", re.I), "a style= attribute (blocked by the CSP)"),
     (re.compile(r"""\son[a-z]+\s*=""", re.I), "an inline event handler (blocked by the CSP)"),
@@ -221,7 +223,7 @@ SCHEMA = {
     },
     "emergency": [{"service": TEXT, "number": TEXT, "icon": Enum(*EMERGENCY_ICONS)}],
     "footer": {
-        "credit": OPT_TEXT, "creditName": OPT_TEXT,
+        "credit": OPT_TEXT, "creditName": OPT_TEXT, "creditPerson": Opt(OPT_TEXT),
         "institute": {"namePunjabi": OPT_TEXT, "nameHindi": OPT_TEXT, "nameEnglish": TEXT, "address": OPT_TEXT,
                       "siteLabel": TEXT, "siteUrl": TEXT, "sealWhite": OPT_TEXT},
         "socials": [{"platform": Enum(*SOCIAL_PLATFORMS), "label": TEXT, "url": TEXT}],
@@ -1156,8 +1158,9 @@ class Renderer:
                           for s in f["socials"])
         credit = ""
         if f["credit"]:
+            names = [self.el("strong", self.text(n)) for n in (f["creditName"], f.get("creditPerson")) if n]
             credit = '<p class="site-footer__credit">%s%s</p>' % (
-                self.text(f["credit"]), (" " + self.el("strong", self.text(f["creditName"]))) if f["creditName"] else "")
+                self.text(f["credit"]), (" " + " &middot; ".join(names)) if names else "")
         hashtags = " ".join(self.el("span", self.text(h)) for h in (ev["hashtagDevanagari"], ev["hashtag"]) if h)
         return self.fill(
             "_footer.html", organised_by=self.text(ui["organisedBy"]), hosted_by=self.text(ui["hostedBy"]),
@@ -1187,9 +1190,102 @@ class Renderer:
             "canonical": esc(self.canonical), "alternates": alternates,
             "og_locale": "hi_IN" if self.lang == "hi" else "en_IN",
             "og_image": esc(SITE_URL + "assets/img/og-image.png"), "og_image_alt": esc(og_alt),
+            "author_meta": ('<meta name="author" content="%s">' % esc(self.c["footer"].get("creditPerson"))
+                            if self.c["footer"].get("creditPerson") else ""),
             "robots_meta": ('<meta name="robots" content="noindex, nofollow">' if self.preview else
                             '<meta name="google-site-verification" content="%s">' % GOOGLE_SITE_VERIFICATION),
         }
+
+    def structured_data(self):
+        """schema.org JSON-LD (Event, organisers, speakers, page, breadcrumb), built from the content file.
+
+        Read by Google for the event result and by search and AI answers. Only published speakers appear.
+        Attendance is by invitation (decided 30 Nov), so there is deliberately no "offers" block.
+        """
+        ev, f = self.c["event"], self.c["footer"]
+        inst = f["institute"]
+        page_id, event_id = self.canonical + "#webpage", self.canonical + "#event"
+        iit = {"@type": "CollegeOrUniversity", "@id": SITE_URL + "#iit-ropar", "name": inst["nameEnglish"],
+               "alternateName": "IIT Ropar", "url": inst["siteUrl"], "sameAs": [s["url"] for s in f["socials"]]}
+        moe = {"@type": "GovernmentOrganization", "@id": SITE_URL + "#moe-dhe",
+               "name": "Department of Higher Education, Ministry of Education, Government of India",
+               "url": "https://www.education.gov.in/"}
+        place = {"@type": "Place", "@id": SITE_URL + "#venue", "name": inst["nameEnglish"],
+                 "address": {"@type": "PostalAddress", "addressLocality": "Rupnagar", "addressRegion": "Punjab",
+                             "postalCode": "140001", "addressCountry": "IN"}}
+
+        def stamp(date, hhmm):
+            return "%sT%s:00%s" % (date, hhmm, TIMEZONE)
+
+        people, order = {}, []
+
+        def person(sid):
+            if sid and self.publishable(sid) and sid not in people:
+                sp = self.c["speakers"][sid]
+                node = {"@type": "Person", "@id": SITE_URL + "#person-" + sid, "name": core_name(sp["name"])}
+                if sp["designation"]:
+                    node["jobTitle"] = sp["designation"]
+                if sp["institution"]:
+                    node["affiliation"] = {"@type": "Organization", "name": sp["institution"]}
+                people[sid] = node
+                order.append(sid)
+            return {"@id": people[sid]["@id"]} if sid in people else None
+
+        sub_events = []
+        for day in self.c["days"]:
+            for sid in day["dignitaries"]:
+                person(sid)
+            for s in day["sessions"]:
+                refs = [r for r in (person(sid) for sid, _, _ in self.session_people(s)) if r]
+                if s["type"] == "break":
+                    continue
+                node = {"@type": "Event", "name": s["title"], "startDate": stamp(day["date"], s["start"]),
+                        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                        "location": {"@id": place["@id"]}}
+                if s["end"]:
+                    node["endDate"] = stamp(day["date"], s["end"])
+                if s["brief"]:
+                    node["description"] = s["brief"]
+                if refs:
+                    node["performer"] = refs
+                sub_events.append(node)
+        last = self.c["days"][-1]
+        ends = [s["end"] for s in last["sessions"] if s["end"]]
+        event = {
+            "@type": "Event", "@id": event_id,
+            "name": "%s · %s" % (ev["nameLatin"], ev["nameFull"]),
+            "alternateName": [ev["nameDevanagari"], ev["nameLatin"], ev["nameFull"],
+                              "National Wellbeing Conclave 2026", "NWC 2026"],
+            "description": " ".join(x for x in ("%s: %s." % (ev["nameFull"], ev["theme"]), ev["organisers"],
+                                                 "Attendance is by invitation.") if x),
+            "startDate": stamp(ev["startDate"], ev["opensAt"]),
+            "endDate": stamp(last["date"], max(ends) if ends else "23:59"),
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": place, "image": [SITE_URL + "assets/img/og-image.png"], "url": self.canonical,
+            "inLanguage": "hi" if self.lang == "hi" else "en",
+            "keywords": ", ".join((ev["hashtag"], ev["hashtagDevanagari"], "mental wellbeing", "higher education")),
+            "organizer": [{"@id": moe["@id"]}, {"@id": iit["@id"]}],
+            "superEvent": {"@type": "EventSeries", "name": "National Wellbeing Conclave"},
+            "performer": [{"@id": people[sid]["@id"]} for sid in order],
+            "subEvent": sub_events,
+        }
+        authors = [{"@type": "Organization", "name": f["creditName"]}] if f["creditName"] else []
+        if f.get("creditPerson"):
+            authors.append({"@type": "Person", "name": f["creditPerson"]})
+        page = {"@type": "WebPage", "@id": page_id, "url": self.canonical,
+                "name": "%s · %s · IIT Ropar" % (ev["nameLatin"], ev["nameFull"]),
+                "inLanguage": "hi" if self.lang == "hi" else "en", "about": {"@id": event_id},
+                "publisher": {"@id": iit["@id"]},
+                "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": inst["nameEnglish"], "item": inst["siteUrl"]},
+                    {"@type": "ListItem", "position": 2, "name": ev["nameFull"], "item": self.canonical}]}}
+        if authors:
+            page["author"] = authors
+        graph = [event, page, iit, moe] + [people[sid] for sid in order]
+        data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+        data = data.replace("<", chr(92) + "u003c")  # nothing inside can close the <script>
+        return '<script type="application/ld+json">%s%s%s</script>' % (chr(10), data, chr(10))
 
     def index(self):
         sections = [("about", self.about()), ("programme", self.programme()), ("speakers", self.speakers()),
@@ -1203,7 +1299,7 @@ class Renderer:
         if self.preview:
             banner = ('<p class="preview-banner" role="note"><strong>PREVIEW</strong>: this build includes '
                       'speakers who are not yet confirmed. Do not share or publish it.</p>')
-        values = dict(self.head_values(), skip_link=self.text(self.ui["skipLink"]), preview_banner=banner,
+        values = dict(self.head_values(), structured_data=self.structured_data(), skip_link=self.text(self.ui["skipLink"]), preview_banner=banner,
                       sprite=self.t["_sprite.html"].template, header=self.header(nav), hero=self.hero(),
                       glance=self.glance(), nearby=nearby, footer=self.footer(links), **dict(sections))
         return self.fill("base.html", **values)

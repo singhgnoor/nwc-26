@@ -99,6 +99,15 @@ Agreed with Gurnoor on 26 Nov unless marked as a default. All are content edits 
 - **Photos (Gurnoor, 27 Nov):** the five organisers who are also speakers (Sahdeo, Pasricha, Mahajan, Parwinder Singh, Tripathy) show their existing speaker photos. The other four photos were added on 28 Nov through `tools/photo_map.json` (Sumnendra Singh's source is 348 px, which is still sharp at 72 px). Photos have the person's name as `alt` (requested). axe flags this as a minor "redundant alt", because the name is printed beside it. The neutral avatar is decorative (`aria-hidden`).
 - **Knock-ons:** Contact is now "08 · Contact" (no "& organisers"). Contact and Around IIT Ropar swapped backgrounds, so Feedback (light), Organisers (dark), Contact (light) and Around IIT Ropar (dark) alternate. "Organisers" is in the nav and mobile menu, and "Organising team" is in the footer, all just before Contact.
 
+## Search and structured data (30 Nov 2026)
+
+- **Search Console:** the URL-prefix property `https://iitrpr.ac.in/national-wellbeing-conclave-2026/` is verified by the meta tag and the `google…html` file (constants at the top of `build_site.py`). Keep both. Our `robots.txt` sits in a subfolder, so Google ignores it; submit `sitemap.xml` in Search Console instead.
+- **JSON-LD:** `Renderer.structured_data()` writes one `<script type="application/ld+json">` into `index.html` (not the 404). Everything comes from the content file: the Event (dates in IST, venue, organisers MoE DHE + IIT Ropar, names in Devanagari and Latin, part of the "National Wellbeing Conclave" series), every non-break session as a sub-event, the published speakers as `Person`s, and the WebPage with a breadcrumb. Held-back speakers never appear. It is a data block, so the CSP does not apply; the build's inline-script check allows exactly this type.
+- **Invitation only:** attendance is by invitation, so there is no `offers` block (Search Console may list it as an optional missing field) and the description says so.
+- **Spelling:** no "Well-being" alternate name, because the build bans the hyphen everywhere (27 Nov). Google already matches both spellings.
+- **Credit (Gurnoor, 30 Nov):** `footer.creditPerson` adds a name after the team ("SAC Team · Gurnoor Singh"), and it is also used for `<meta name="author">` and the page `author` in the JSON-LD. Set it to `null` to remove all three.
+- **Check after each deploy:** Google's Rich Results Test on the live URL, and Search Console → Enhancements → Events.
+
 ## Decisions taken in this build (17 Nov 2026)
 
 Kept unless superseded above.
