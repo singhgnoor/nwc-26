@@ -32,6 +32,10 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_URL = "https://iitrpr.ac.in/national-wellbeing-conclave-2026/"
+# Google Search Console ownership proof for https://iitrpr.ac.in/national-wellbeing-conclave-2026/
+# (URL-prefix property). Keep both: removing them un-verifies the property.
+GOOGLE_SITE_VERIFICATION = "Ztpgs5BCqOayfNJvyVDARUIfIsQ_QzZc9DnqF03ZUlg"
+GOOGLE_VERIFICATION_FILE = "googlee1669784a639be24.html"
 TIMEZONE = "+05:30"  # IST
 
 # ---------------------------------------------------------------------------
@@ -1183,7 +1187,8 @@ class Renderer:
             "canonical": esc(self.canonical), "alternates": alternates,
             "og_locale": "hi_IN" if self.lang == "hi" else "en_IN",
             "og_image": esc(SITE_URL + "assets/img/og-image.png"), "og_image_alt": esc(og_alt),
-            "robots_meta": '<meta name="robots" content="noindex, nofollow">' if self.preview else "",
+            "robots_meta": ('<meta name="robots" content="noindex, nofollow">' if self.preview else
+                            '<meta name="google-site-verification" content="%s">' % GOOGLE_SITE_VERIFICATION),
         }
 
     def index(self):
@@ -1444,6 +1449,9 @@ def build(root=ROOT, check_only=False, include_unconfirmed=False, out=print):
     outputs["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n') % "".join(
         "  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, today) for u in urls)
+    if not include_unconfirmed:
+        # Google Search Console ownership proof for the URL-prefix property (file method).
+        outputs[GOOGLE_VERIFICATION_FILE] = "google-site-verification: %s\n" % GOOGLE_VERIFICATION_FILE
     outputs["robots.txt"] = ("User-agent: *\nDisallow: /\n" if include_unconfirmed else
                              "User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n" % SITE_URL)
 
