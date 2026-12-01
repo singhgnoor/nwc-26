@@ -114,7 +114,7 @@ class TestRealContent(BuildTestCase):
         self.run_build()
         html = self.page()
         self.assertIn('<html lang="en">', html)
-        self.assertIn("<title>Samarasyam 2026 · 3rd National Wellbeing Conclave · IIT Ropar</title>", html)
+        self.assertIn("<title>Samarasyam&#x27; 2026 · 3rd National Wellbeing Conclave · IIT Ropar</title>", html)
         self.assertIn('<span lang="hi">समरस्यम्</span>', html)
         self.assertIn('<span lang="hi">स्वस्थ मन | समरस समाज | सशक्त राष्ट्र</span>', html)
         self.assertIn('<meta property="og:url" content="https://iitrpr.ac.in/national-wellbeing-conclave-2026/">', html)

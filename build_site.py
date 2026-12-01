@@ -43,7 +43,7 @@ TIMEZONE = "+05:30"  # IST
 # truth: the content file must match them exactly.
 # ---------------------------------------------------------------------------
 NAME_DEVANAGARI = "समरस्यम्' 2026"            # apostrophe after समरस्यम् (decided by the client)
-NAME_LATIN = "Samarasyam 2026"
+NAME_LATIN = "Samarasyam' 2026"
 NAME_FULL = "3rd National Wellbeing Conclave"
 TAGLINE = "स्वस्थ मन | समरस समाज | सशक्त राष्ट्र"   # Devanagari only, never translated
 THEME = "Mental Wellness, Social Harmony and Collective Development"
