@@ -200,7 +200,8 @@ SCHEMA = {
     "about": {"heading": OPT_TEXT, "accent": OPT_TEXT, "quote": {"text": OPT_TEXT, "credit": OPT_TEXT}},
     "benefits": [{"audience": TEXT, "text": TEXT}],
     "days": [{"id": TEXT, "label": TEXT, "date": TEXT, "weekday": TEXT, "theme": OPT_TEXT,
-              "dignitariesLabel": OPT_TEXT, "dignitaries": [TEXT], "sessions": [SESSION]}],
+              "dignitariesLabel": OPT_TEXT, "dignitaries": [TEXT], "dignitariesEqual": Opt(BOOL),
+              "sessions": [SESSION]}],
     "speakers": MapOf(SPEAKER),
     "journey": {
         "heading": OPT_TEXT, "intro": OPT_TEXT, "stats": [{"value": TEXT, "label": TEXT}], "hereLabel": TEXT,
@@ -310,6 +311,7 @@ def validate(content, lang, static_dir):
     if errors:
         return errors  # the checks below rely on the shape being right
     for day in content["days"]:
+        day.setdefault("dignitariesEqual", False)  # True: every dignitary card the same size, no lead card
         for s in day["sessions"]:
             for key, default in SESSION_DEFAULTS.items():
                 s.setdefault(key, copy.deepcopy(default))
@@ -500,7 +502,7 @@ def validate(content, lang, static_dir):
 INVARIANT_KEYS = {"id", "number", "start", "end", "type", "parallel", "moderator", "speakers", "voteOfThanks",
                   "status", "photo", "src", "date", "startDate", "opensAt", "slug", "hashtag", "hashtagDevanagari",
                   "formUrl", "email", "phone", "number", "url", "siteUrl", "mapsQuery", "icon", "platform",
-                  "dignitaries", "grid", "current", "qr", "sealWhite"}
+                  "dignitaries", "dignitariesEqual", "grid", "current", "qr", "sealWhite"}
 
 
 def compare_structure(en, hi, where, errors):
@@ -959,7 +961,18 @@ class Renderer:
                 intros.append('<p class="section-head__intro" data-day="%s">%s</p>' % (esc(day["id"]), self.fmt(
                     sec["intro"], day=day["label"], weekday=day["weekday"], date=self.day_month(day["date"]))))
             parts = ['<h3 class="visually-hidden">%s</h3>' % self.text("%s · %s" % (day["label"], self.date_text(day["date"], day["weekday"])))]
-            if dig:
+            if dig and day["dignitariesEqual"]:
+                label = self.el("p", self.text(day["dignitariesLabel"]), "dignitary__eyebrow")
+                cards = []
+                for sid in dig:
+                    sp = self.c["speakers"][sid]
+                    cards.append(('<div class="dignitary dignitary--equal framed"><span class="corners" aria-hidden="true"></span>'
+                                  '<span class="dignitary__ring">%s</span><div class="dignitary__text">%s'
+                                  '<p class="dignitary__name">%s%s</p>%s</div></div>') % (
+                        self.avatar(sid, 176, "avatar avatar--176"), label, self.text(sp["name"]),
+                        self.status_note(sp), self.el("p", self.role_line(sp), "dignitary__role")))
+                parts.append('<div class="dignitaries dignitaries--equal">%s</div>' % "".join(cards))
+            elif dig:
                 label = self.el("p", self.text(day["dignitariesLabel"]), "dignitary__eyebrow")
                 lead = self.c["speakers"][dig[0]]
                 cards = [('<div class="dignitary dignitary--lead framed"><span class="corners" aria-hidden="true"></span>'

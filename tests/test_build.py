@@ -173,6 +173,21 @@ class TestRealContent(BuildTestCase):
         self.assertNotIn("Dr. Jitendra Nagpal</p><p class=\"speaker", day2)  # Day 2 dignitary, not repeated
         self.assertIn('data-day="day1"', html)
 
+    def test_valedictory_dignitaries_are_equal_size(self):
+        self.run_build()
+        html = self.page()
+        day1 = html[html.index('id="speakers-day1"'):html.index('id="speakers-day2"')]
+        day2 = html[html.index('id="speakers-day2"'):html.index("</section>", html.index('id="speakers-day2"'))]
+        # Day 1 keeps the lead card + side cards; Day 2 (Valedictory) shows three equal cards
+        self.assertIn("dignitary--lead", day1)
+        self.assertNotIn("dignitaries--equal", day1)
+        self.assertIn('<div class="dignitaries dignitaries--equal">', day2)
+        self.assertNotIn("dignitary--lead", day2)
+        self.assertNotIn("dignitary--side", day2)
+        self.assertEqual(day2.count('class="dignitary dignitary--equal framed"'), 3)
+        self.assertEqual(len(re.findall(r'class="avatar avatar--176"', day2)), 3)
+        self.assertNotIn("avatar--88", day2)
+
     def test_nearby_band_and_map_links(self):
         self.run_build()
         html = self.page()

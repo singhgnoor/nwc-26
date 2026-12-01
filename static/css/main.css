@@ -718,6 +718,19 @@ main:focus { outline: none; }
 .dignitary--side .dignitary__name { font-weight: 500; font-size: 20px; line-height: 28px; }
 .dignitary--side .dignitary__role { font-size: 16px; line-height: 25px; }
 .dignitaries__side { display: flex; flex-direction: column; gap: 12px; }
+/* Equal layout (day.dignitariesEqual): every dignitary gets the same card and portrait size */
+.dignitary--equal { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 32px 24px; }
+@media (min-width: 768px) {
+  .dignitaries--equal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dignitary--equal { padding: 32px 20px; }
+  .dignitary--equal .dignitary__name { font-size: 22px; line-height: 30px; }
+  .dignitary--equal .dignitary__role { font-size: 16px; line-height: 25px; }
+}
+@media (min-width: 1024px) {
+  .dignitary--equal { padding: 44px 28px; gap: 20px; }
+  .dignitary--equal .dignitary__name { font-size: 26px; line-height: 34px; }
+  .dignitary--equal .dignitary__role { font-size: 18px; line-height: 30px; }
+}
 .speaker-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .speaker { background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 17px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .speaker .avatar { margin-bottom: 10px; }
