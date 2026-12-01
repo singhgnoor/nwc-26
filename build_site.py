@@ -42,7 +42,7 @@ TIMEZONE = "+05:30"  # IST
 # Identity constants, from the Ministry (17 Nov 2026). These are the source of
 # truth: the content file must match them exactly.
 # ---------------------------------------------------------------------------
-NAME_DEVANAGARI = "समरस्यम् 2026"            # no apostrophe
+NAME_DEVANAGARI = "समरस्यम्' 2026"            # apostrophe after समरस्यम् (decided by the client)
 NAME_LATIN = "Samarasyam 2026"
 NAME_FULL = "3rd National Wellbeing Conclave"
 TAGLINE = "स्वस्थ मन | समरस समाज | सशक्त राष्ट्र"   # Devanagari only, never translated
@@ -103,9 +103,6 @@ COMING_SOON = re.compile(r"coming soon", re.I)  # allowed only as the designed M
 # Official spellings (Ministry notices): Pralhad Joshi, Deepti Gaur Mukerjee.
 MISSPELLINGS = ((re.compile(r"Prahlad", re.I), "Pralhad"), (re.compile(r"Mukherjee", re.I), "Mukerjee"))
 WELL_BEING = re.compile(r"well-being", re.I)  # spelled "Wellbeing" (no hyphen) everywhere, decided 27 Nov
-# समरस्यम् followed by any kind of apostrophe: ' ` and the curly/accent forms U+2018, U+2019, U+00B4, U+02BC
-APOSTROPHES = "'`" + chr(0x2018) + chr(0x2019) + chr(0x00B4) + chr(0x02BC)
-NAME_APOSTROPHE = re.compile(re.escape(NAME_DEVANAGARI.split()[0]) + r"\s*[" + re.escape(APOSTROPHES) + "]")
 ASSET_VERSION = re.compile(r"\?v=[0-9a-f]+")
 TAG = re.compile(r"<[^>]*>")
 # A run of Devanagari (U+0900-U+097F, plus the zero-width joiners U+200C/U+200D), e.g. "स्वस्थ मन | समरस समाज"
@@ -333,8 +330,6 @@ def validate(content, lang, static_dir):
             errors.append("event.%s: must be exactly %r (identity lock in build_site.py), found %r"
                           % (key, expected, ev[key]))
     for where, value in walk_strings(content, ""):
-        if NAME_APOSTROPHE.search(value):
-            errors.append("%s: no apostrophe after समरस्यम् (write समरस्यम् 2026)" % where)
         for pattern, right in MISSPELLINGS:
             if pattern.search(value):
                 errors.append("%s: the official spelling is %r: %r" % (where, right, value[:80]))
@@ -1346,8 +1341,6 @@ def scan_outputs(outputs, held_back_names, static_dir=None, allowed=()):
         for source in (body, text):
             for m in WELL_BEING.finditer(source):
                 errors.append("site/%s: spell it \"wellbeing\" (no hyphen): ...%s..." % (name, context(source, m.start())))
-            for m in NAME_APOSTROPHE.finditer(source):
-                errors.append("site/%s: no apostrophe after समरस्यम्: ...%s..." % (name, context(source, m.start())))
         for pattern, right in MISSPELLINGS:
             for m in pattern.finditer(html.unescape(body)):
                 errors.append("site/%s: the official spelling is %r: ...%s..." % (name, right, context(html.unescape(body), m.start())))
