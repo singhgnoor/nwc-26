@@ -78,14 +78,14 @@ class BuildTestCase(unittest.TestCase):
 
 
 class TestRealContent(BuildTestCase):
-    def test_builds_and_holds_back_only_rizwi(self):
+    def test_builds_and_holds_back_nobody(self):
         self.assertEqual(self.run_build(), 0, self.log)
         html = self.page()
-        self.assertNotIn("Rizwi", html)
-        self.assertIn("Sh Syed Ekram Rizwi [tbc] (not referenced)", self.log)
         held = [line for line in self.output if line.startswith("  - ")]
-        self.assertEqual(len(held), 1, self.log)  # nobody else is held back
+        self.assertEqual(held, [], self.log)  # final programme (1 Dec): everyone named is published
         for shown in ("Shri Pralhad Joshi", "Ms. Deepti Gaur Mukerjee", "Dr. Tony Thomas", "Dr. Ananya Syal",
+                      "Sh Syed Ekram Rizwi", "Prof. Sudhir K. Jain", "Prof. S. Vaidhyasubramaniam",
+                      "Prof. Sudarshan Iyengar", "Panel Discussion on GURUSETU",
                       "Prof. Rajeev Ahuja", "Dr. Jitendra Nagpal", "Speaker and Moderator",
                       "Ms. Geeta Mehrotra", "Deputy Director, Expressions India", "Shri Devendra Kumar Sharma", "Dr. Palak Upadhyay",
                       "Dr. Nancy Sahni"):
@@ -121,9 +121,9 @@ class TestRealContent(BuildTestCase):
         self.assertIn('<meta property="og:image" content="https://iitrpr.ac.in/national-wellbeing-conclave-2026/assets/img/og-image.png">', html)
         self.assertIn('<meta name="twitter:card" content="summary_large_image">', html)
         self.assertIn('role="tablist"', html)
-        self.assertIn('<details class="session" id="details-s5" data-type="panel">', html)
+        self.assertIn('<details class="session" id="details-s6" data-type="panel">', html)
         self.assertIn('class="tl tl--break" id="session-d1-lunch"', html)
-        self.assertIn("19.00</time> <span class=\"rail__onwards\">onwards", html)
+        self.assertIn("20.00</time> <span class=\"rail__onwards\">onwards", html)
         self.assertIn(">06.30 / 07.00</time>", html)
         self.assertIn(">Coming soon<", html)
         self.assertIn("Opens on 7 December, after the valedictory session", html)
@@ -152,9 +152,13 @@ class TestRealContent(BuildTestCase):
         self.assertIn("Panel Discussion I: Transforming social connectedness", html)  # title: subtitle
         self.assertIn('class="session__number">Session 1<', html)
         self.assertNotIn("session__venue", html)  # V6 has no venues
-        self.assertNotIn("Stakeholder groups", html)  # Session 10 card shows the brief only, as in Figma
-        s4 = html[html.index('id="details-s4"'):html.index("</details>", html.index('id="details-s4"'))]
-        self.assertNotIn("chip", s4)  # Session 4: no presenter until the Dean's office names one
+        self.assertNotIn("Stakeholder groups", html)  # Session 11 card shows the brief only, as in Figma
+        s5 = html[html.index('id="details-s5"'):html.index("</details>", html.index('id="details-s5"'))]
+        self.assertIn("Sh Syed Ekram Rizwi", s5)  # Session 5: both DoHE presenters, either/or as printed
+        self.assertIn("Shri Devendra Kumar Sharma", s5)
+        s2 = html[html.index('id="details-s2"'):html.index("</details>", html.index('id="details-s2"'))]
+        self.assertIn("Prof. Sudarshan Iyengar", s2)  # new GURUSETU panel after the inauguration
+        self.assertIn("preceded by an A/V presentation on GURUSETU", s2)
         self.assertIn('class="session session--plain" data-type="cultural"', html)
 
     def test_speakers_follow_the_selected_day(self):
@@ -162,7 +166,7 @@ class TestRealContent(BuildTestCase):
         html = self.page()
         day1 = html[html.index('id="speakers-day1"'):html.index('id="speakers-day2"')]
         day2 = html[html.index('id="speakers-day2"'):html.index("</section>", html.index('id="speakers-day2"'))]
-        self.assertEqual(day1.count('class="speaker"'), 16)
+        self.assertEqual(day1.count('class="speaker"'), 21)
         self.assertEqual(day2.count('class="speaker"'), 4)
         self.assertIn("Inaugural Ceremony", day1)
         self.assertIn("Valedictory Session", day2)
@@ -249,7 +253,7 @@ class TestRealContent(BuildTestCase):
         self.assertTrue(all(s["@type"] == "Event" for s in event["subEvent"]))
         names = {n["name"] for n in graph if n["@type"] == "Person"}
         self.assertIn("Pralhad Joshi", names)
-        self.assertNotIn("Syed Ekram Rizwi", m.group(1))  # held back
+        self.assertIn("Syed Ekram Rizwi", names)  # confirmed in the final programme
         self.assertEqual(page["author"], [{"@type": "Person", "name": "Gurnoor Singh",
                                            "url": "https://singhgnoor.github.io/"}])
         self.assertNotIn("application/ld+json", self.page("404.html"))
@@ -394,7 +398,7 @@ class TestValidators(BuildTestCase):
         self.content["speakers"]["ananya-syal"]["status"] = "tbc"
         self.assertEqual(self.run_build(), 0, self.log)
         self.assertNotIn("Ananya Syal", self.page())
-        self.assertIn("Dr. Ananya Syal [tbc] in Session 5", self.log)
+        self.assertIn("Dr. Ananya Syal [tbc] in Session 6", self.log)
 
     def test_every_unpublished_status_is_held_back(self):
         for status in ("verbally-confirmed", "awaiting", "tbc", "alternate"):
@@ -409,7 +413,8 @@ class TestValidators(BuildTestCase):
         self.assertFails("speakers.akshay-anand.status")
 
     def test_held_back_name_leaking_through_other_text_fails(self):
-        sessions(self.content)["s2"]["brief"] = "Introduced by Sh Syed Ekram Rizwi."
+        self.content["speakers"]["syed-ekram-rizwi"]["status"] = "tbc"
+        sessions(self.content)["s3"]["brief"] = "Introduced by Sh Syed Ekram Rizwi."
         self.assertFails("held back")
 
     def test_preview_build(self):
@@ -427,18 +432,18 @@ class TestValidators(BuildTestCase):
     def test_bad_times_fail(self):
         s = sessions(self.content)
         s["s5"]["start"] = "9:30"
-        s["s6"]["end"] = "12:00"  # before its start (12:30)
+        s["s6"]["end"] = "12:00"  # before its start (12:25)
         s["s8"]["start"] = "25:00"
-        self.assertFails("s5).start", "s6): start 12:30 must be before end 12:00", "s8).start")
+        self.assertFails("s5).start", "s6): start 12:25 must be before end 12:00", "s8).start")
 
     def test_overlap_fails_unless_parallel(self):
         s = sessions(self.content)
-        s["s9"]["start"], s["s9"]["end"] = "14:30", "15:45"  # overlaps s8 (14:15-15:00)
+        s["s10"]["start"], s["s10"]["end"] = "15:30", "16:30"  # overlaps s9 (15:00-15:45)
         self.assertFails("overlaps")
         self.content = copy.deepcopy(REAL_CONTENT)
         s = sessions(self.content)
-        s["s9"]["start"], s["s9"]["end"] = "14:30", "15:45"
-        s["s8"]["parallel"] = s["s9"]["parallel"] = True
+        s["s10"]["start"], s["s10"]["end"] = "15:30", "16:30"
+        s["s9"]["parallel"] = s["s10"]["parallel"] = True
         self.assertEqual(self.run_build(), 0, self.log)
 
     def test_out_of_order_sessions_fail(self):
@@ -594,7 +599,7 @@ class TestValidators(BuildTestCase):
         self.assertNotRegex(visible, r"<(p|span|h[1-6]|li)( [^>]*)?></\1>")
 
     def test_session_with_nothing_to_expand_is_plain(self):
-        s = sessions(self.content)["s2"]
+        s = sessions(self.content)["s3"]
         s["brief"] = None
         self.assertEqual(self.run_build(), 0, self.log)
         self.assertIn('<div class="session session--plain" data-type="exhibition">', self.page())

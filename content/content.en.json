@@ -13,7 +13,7 @@
     "slug": "national-wellbeing-conclave-2026",
     "hashtag": "#NationalWellbeingConclave",
     "hashtagDevanagari": "#समरस्यम्2026",
-    "programmeNote": "Programme is tentative and subject to change.",
+    "programmeNote": null,
     "organisers": "Organised by the Department of Higher Education, Ministry of Education, Government of India, under the Malaviya Mission Teacher Training Programme (MMTTP). Hosted by the Indian Institute of Technology Ropar."
   },
   "ui": {
@@ -283,17 +283,32 @@
           "id": "s2",
           "number": 2,
           "start": "10:15",
-          "end": "11:20",
+          "end": "11:00",
+          "type": "panel",
+          "title": "Panel Discussion on GURUSETU",
+          "brief": "The panel discussion will be preceded by an A/V presentation on GURUSETU.",
+          "moderator": "sudarshan-iyengar",
+          "speakers": [
+            "sudhir-k-jain",
+            "s-vaidhyasubramaniam",
+            "devendra-kumar-sharma"
+          ]
+        },
+        {
+          "id": "s3",
+          "number": 3,
+          "start": "11:00",
+          "end": "12:00",
           "type": "exhibition",
           "title": "Wellness Exhibition Tour",
           "subtitle": "Exploring institutional best practices, feedback on exhibits and submission of key learnings",
           "brief": "The Wellness Exhibition will bring together exhibits from participating institutions presenting their wellbeing initiatives, support structures and campus practices, including posters on institution-specific surveys of student wellbeing and the associated anonymised statistics. Delegates will tour the exhibits, interact with institutional representatives, offer feedback on the exhibits and record the key learnings they wish to take back to their own campuses. The learnings so submitted will form part of the documented record of the Conclave."
         },
         {
-          "id": "s3",
-          "number": 3,
-          "start": "11:20",
-          "end": "11:30",
+          "id": "s4",
+          "number": 4,
+          "start": "12:00",
+          "end": "12:10",
           "type": "presentation",
           "title": "Presentation on IIT Ropar's Wellness Ecosystem",
           "brief": "This presentation will use IIT Ropar's institution-wide approach to student wellbeing as a practical model of an integrated campus ecosystem. It will outline the governance and organisational arrangements, counselling and support services, referral pathways, the roles of faculty and residential staff, and student-facing initiatives. It will also distinguish the model's transferable design principles from the context-specific choices shaped by IIT Ropar's implementation experience, constraints and subsequent adjustments.",
@@ -302,36 +317,38 @@
           ]
         },
         {
-          "id": "s4",
-          "number": 4,
-          "start": "11:30",
-          "end": "11:45",
+          "id": "s5",
+          "number": 5,
+          "start": "12:10",
+          "end": "12:25",
           "type": "presentation",
           "title": "Presentation on initiatives of the Department of Higher Education",
           "brief": "This session will provide an overview of the evolving policy and institutional landscape concerning student mental wellbeing in higher education. It will highlight the key initiatives undertaken by the Ministry of Education to strengthen wellbeing and support systems in HEIs. It will also present the National Wellbeing Conclaves as a platform for sharing institutional practices, fostering dialogue and translating policy into sustainable campus-level action.",
-          "speakers": []
+          "speakers": [
+            "syed-ekram-rizwi",
+            "devendra-kumar-sharma"
+          ]
         },
         {
-          "id": "s5",
-          "number": 5,
-          "start": "11:45",
-          "end": "12:30",
+          "id": "s6",
+          "number": 6,
+          "start": "12:25",
+          "end": "13:10",
           "type": "panel",
           "title": "Panel Discussion I",
           "subtitle": "Transforming social connectedness and belongingness in the emerging wellbeing climate of 21st-century HEIs",
           "brief": "Social belonging is a critical determinant of student wellbeing and a key element of a supportive campus environment. Changing patterns of peer relationships, growing social isolation among young people and the increasing diversity of the student body make deliberate effort towards inclusion more necessary than before. This panel will examine the barriers to building connected and inclusive campuses, including stigma, limited awareness and hesitation in seeking support, and will consider the role of faculty mentorship, peer groups and student engagement in strengthening social harmony and a sense of belonging. Panellists will discuss practical approaches to building peer connection, improving awareness of available support spaces and fostering a culture in which seeking help is normalised.",
           "moderator": "ananya-syal",
-          "moderatorRole": "Speaker and Moderator",
           "speakers": [
             "asha-banu-soletti",
             "tony-thomas"
           ]
         },
         {
-          "id": "s6",
-          "number": 6,
-          "start": "12:30",
-          "end": "13:15",
+          "id": "s7",
+          "number": 7,
+          "start": "13:10",
+          "end": "13:55",
           "type": "symposium",
           "title": "Symposium",
           "subtitle": "Decoding healthy living: the science of sleep, nutrition and lifestyle",
@@ -346,28 +363,28 @@
         },
         {
           "id": "d1-lunch",
-          "start": "13:15",
-          "end": "14:00",
+          "start": "13:55",
+          "end": "14:45",
           "type": "break",
           "title": "Lunch"
         },
         {
-          "id": "s7",
-          "number": 7,
-          "start": "14:00",
-          "end": "14:15",
+          "id": "s8",
+          "number": 8,
+          "start": "14:45",
+          "end": "15:00",
           "type": "icebreaker",
-          "title": "Ice-breaking Session (followed by a briefing on the breakaway sessions)",
+          "title": "Ice-breaking Session",
           "brief": "This short, interactive session will re-energise delegates after the lunch break and encourage informal interaction among participants drawn from different institutions and stakeholder groups. It will be followed by a briefing on the objectives, composition, format and expected deliverables of the four parallel breakaway sessions scheduled later in the afternoon.",
           "speakers": [
             "geeta-mehrotra"
           ]
         },
         {
-          "id": "s8",
-          "number": 8,
-          "start": "14:15",
-          "end": "15:00",
+          "id": "s9",
+          "number": 9,
+          "start": "15:00",
+          "end": "15:45",
           "type": "panel",
           "title": "Panel Discussion II",
           "subtitle": "The campus mental health ecosystem: challenges, opportunities and institutional responsibilities",
@@ -380,10 +397,10 @@
           ]
         },
         {
-          "id": "s9",
-          "number": 9,
-          "start": "15:00",
-          "end": "15:45",
+          "id": "s10",
+          "number": 10,
+          "start": "15:45",
+          "end": "16:30",
           "type": "panel",
           "title": "Panel Discussion III",
           "subtitle": "The impact of social media, youth psychology and digital decluttering",
@@ -397,25 +414,25 @@
         },
         {
           "id": "d1-tea",
-          "start": "15:45",
-          "end": "16:00",
+          "start": "16:30",
+          "end": "16:45",
           "type": "break",
           "title": "Tea Break"
         },
         {
-          "id": "s10",
-          "number": 10,
-          "start": "16:00",
-          "end": "16:45",
+          "id": "s11",
+          "number": 11,
+          "start": "16:45",
+          "end": "17:30",
           "type": "breakaway",
           "title": "Four Parallel Breakaway Sessions",
           "subtitle": "Deliberation on strengthening campus wellbeing across HEIs",
           "brief": "Delegates will deliberate in four parallel stakeholder groups (Student Affairs, Faculty, Counsellors and Students) on strengthening campus wellbeing across HEIs. Drawing on the exhibition, presentations and panel discussions earlier in the day, each group will examine, from its own vantage point, the gaps in present arrangements, the practices that have worked, the support it requires from institutions and the Ministry, and the actions it can itself take."
         },
         {
-          "id": "s10-presentations",
-          "start": "16:45",
-          "end": "17:30",
+          "id": "s11-presentations",
+          "start": "17:30",
+          "end": "18:15",
           "type": "presentation",
           "title": "Presentation of Stakeholder Deliberations",
           "subtitle": "Key outcomes and recommendations emerging from the deliberations",
@@ -423,21 +440,21 @@
         },
         {
           "id": "d1-networking",
-          "start": "17:30",
-          "end": "18:00",
+          "start": "18:15",
+          "end": "19:00",
           "type": "break",
           "title": "Networking and Social Interaction"
         },
         {
           "id": "d1-cultural",
-          "start": "18:00",
-          "end": "19:00",
+          "start": "19:00",
+          "end": "20:00",
           "type": "cultural",
           "title": "Cultural Programme"
         },
         {
           "id": "d1-dinner",
-          "start": "19:00",
+          "start": "20:00",
           "end": null,
           "type": "break",
           "title": "Gala Dinner"
@@ -466,8 +483,8 @@
           "timeLabel": "06.30 / 07.00"
         },
         {
-          "id": "s11",
-          "number": 11,
+          "id": "s12",
+          "number": 12,
           "start": "09:30",
           "end": "10:00",
           "type": "workshop",
@@ -480,8 +497,8 @@
           ]
         },
         {
-          "id": "s12",
-          "number": 12,
+          "id": "s13",
+          "number": 13,
           "start": "10:00",
           "end": "10:30",
           "type": "workshop",
@@ -501,8 +518,8 @@
           "title": "Tea Break"
         },
         {
-          "id": "s13",
-          "number": 13,
+          "id": "s14",
+          "number": 14,
           "start": "10:45",
           "end": "12:45",
           "type": "students",
@@ -514,8 +531,8 @@
           ]
         },
         {
-          "id": "s14",
-          "number": 14,
+          "id": "s15",
+          "number": 15,
           "start": "12:45",
           "end": "13:15",
           "type": "presentation",
@@ -524,8 +541,8 @@
           "brief": "Three Centrally Funded Institutions (CFIs) identified for the purpose will present the key findings of student wellbeing surveys undertaken on their campuses, together with the associated anonymised statistical insights. The presentations will cover survey design and methodology, the principal patterns observed, the issues the findings bring to light and the measures the institutions have taken or propose in response. The session will demonstrate how systematic and ethically conducted surveys can provide an evidence base for institutional planning and for policy."
         },
         {
-          "id": "s15",
-          "number": 15,
+          "id": "s16",
+          "number": 16,
           "start": "13:15",
           "end": "14:00",
           "type": "valedictory",
@@ -620,7 +637,7 @@
       "name": "Sh Syed Ekram Rizwi",
       "designation": "Joint Secretary",
       "institution": "Department of Higher Education",
-      "status": "tbc",
+      "status": "confirmed",
       "photo": null,
       "bio": null
     },
@@ -630,6 +647,30 @@
       "institution": "Department of Higher Education",
       "status": "ex-officio",
       "photo": "img/speakers/devendra-kumar-sharma-352.webp",
+      "bio": null
+    },
+    "sudhir-k-jain": {
+      "name": "Prof. Sudhir K. Jain",
+      "designation": "Chairperson",
+      "institution": "National Committee for GURUSETU",
+      "status": "confirmed",
+      "photo": null,
+      "bio": null
+    },
+    "s-vaidhyasubramaniam": {
+      "name": "Prof. S. Vaidhyasubramaniam",
+      "designation": "Member",
+      "institution": "National Committee for GURUSETU",
+      "status": "confirmed",
+      "photo": null,
+      "bio": null
+    },
+    "sudarshan-iyengar": {
+      "name": "Prof. Sudarshan Iyengar",
+      "designation": null,
+      "institution": "IIT Ropar",
+      "status": "ex-officio",
+      "photo": null,
       "bio": null
     },
     "ananya-syal": {

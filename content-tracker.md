@@ -1,5 +1,7 @@
 # Content tracker: what the portal needs
  
+> **Spelling update, 27 Nov:** the page now uses **"Wellbeing" / "wellbeing" (no hyphen)** everywhere; `build_site.py` enforces it. The "Well-being" rule in the ROOT block below is superseded on this one point.
+>
 > **ROOT DECISION, 17 Nov 2026 (from the Office of the Union Education Minister). The Ministry's version is final and overrides anything else in this project.**
 > - **Name:** समरस्यम् 2026 (exactly this spelling, **no apostrophe**) · Samarasyam 2026 · 3rd National Well-being Conclave
 > - **Tagline:** स्वस्थ मन | समरस समाज | सशक्त राष्ट्र. Devanagari only; there will be **no English version**.
@@ -14,9 +16,10 @@
  
 The working list of everything the portal needs. Update it as information comes in from the Dean's office, MoE, the seniors and IT.
 Status: ✅ received / decided · ⏳ pending · ❓ decision needed · ⚠️ needs checking
-Last updated: 26 Nov 2026
+Last updated: 1 Dec 2026
  
 **Source documents received from the Dean's office:**
+- `NWC 2026 Programme Schedule.pdf` (received 1 Dec via Dr. Surya Kant Sahdeo; saved as `imgaes/NWC 2026 Programme Schedule (final, 01.12.2026).pdf`): **final programme, no longer marked Tentative. Current programme source; replaces V6.** See 2F.
 - `V6_NWC_2026__Tentative_Programme_Schedule_18.11.2026.docx` (received 25 Nov): programme schedule, version 6, dated 18 Nov 2026, marked **Tentative**. **Current programme source; replaces V5.** (File last saved 25 Nov by Dr. Suryasnata Tripathy.)
 - `V5_NWC_2026 _Tentative_Programme_Schedule_16.11.2026.docx` (received 17 Nov): programme schedule, version 5, dated 16 Nov 2026. Superseded by V6.
 - `V_1_NWC_2026_Sessions_Brief_and_Outcome_15.11.2026_1058_hrs.docx` (received 17 Nov): session briefs and expected outcomes, version 1, dated 15 Nov 2026, 10:58 hrs
@@ -43,7 +46,7 @@ All carry the same header block (verbatim, as printed in the docs; the page drop
 | Use of MoE journey stats | ⏳ | Get sign-off to use the carousel figures as published |
 | Hindi version | ❓ | Open question for the panel |
  
-## 2. Programme: ✅ V6 received 25 Nov (**tentative**; replaces V5)
+## 2. Programme: ✅ final programme received 1 Dec (replaces V6)
 | Item | Status | Notes |
 |---|---|---|
 | Full schedule (time, session, theme, speakers) | ✅ | V6, dated 18 Nov (received 25 Nov). Marked tentative, so expect more versions. Show a "Programme is tentative and subject to change" note on the page. V6 changes only three speakers from V5 (see 2E). |
@@ -56,44 +59,44 @@ All carry the same header block (verbatim, as printed in the docs; the page drop
 | Certificates | ✅ | "Participation certificates will be issued in digital form." (Could go in the FAQ.) |
 | Exhibits note | ✅ | "Institutional exhibits are to include posters on institution-specific surveys of student well-being and the associated anonymised statistics." |
  
-### 2A. Day 1: Sunday, 6 December 2026 (as per V6)
-Rows S5, S6 and S9 are copied exactly from V6. The other rows did not change between V5 and V6 and keep our earlier transcription.
- 
+### 2A. Day 1: Sunday, 6 December 2026 (as per the final programme, 1 Dec)
+Copied from `NWC 2026 Programme Schedule.pdf` (1 Dec). **New:** Session 2 (GURUSETU panel). From 10:15 onwards every Day 1 time changed, and Sessions 2–10 became 3–11.
+
 | Time | Session | Type / Theme | Speakers / Resource persons |
 |---|---|---|---|
 | 08.30 – 09.30 | — | Registration \| Welcome of Guests \| Tea | — |
-| 09.30 – 10.15 | Session 1 | **Inaugural Ceremony** | Shri Prahlad Joshi, Minister of Education, Government of India (TBC) · Ms. Deepti Gaur Mukherjee, Secretary, Department of Higher Education (TBC) · Prof. Rajeev Ahuja, Director, IIT Ropar · Vote of Thanks: Dr. Surya Kant Sahdeo, Nodal Officer, NWC 2026 |
-| 10.15 – 11.20 | Session 2 | **Wellness Exhibition Tour**: Exploring institutional best practices, feedback on exhibits and submission of key learnings | — |
-| 11.20 – 11.30 | Session 3 | **Presentation on IIT Ropar's Wellness Ecosystem** (brief subtitle: "The Well-being Model of IIT Ropar: Where Excellence Meets Emotional Wellness") | Dean, Student Affairs, IIT Ropar |
-| 11.30 – 11.45 | Session 4 | **Presentation on initiatives of the Department of Higher Education** | Sh Syed Ekram Rizwi, Joint Secretary / Shri Devendra Kumar Sharma, Director, Department of Higher Education (either/or as written) |
-| 11.45 – 12.30 | Session 5 | **Panel Discussion I**: Transforming social connectedness and belongingness in the emerging well-being climate of 21st-century HEIs | Moderator: Dr. Ananya Syal, Chairperson, Student Affairs, Indian Institute of Management Amritsar (Confirmed) · Dr. Asha Banu Soletti, Professor, Centre for Health and Mental Health, Tata Institute of Social Sciences, Mumbai (Confirmed) · **Dr. Tony Thomas, Assistant Professor, Department of Humanities and Social Sciences, IIT Roorkee (Verbally Confirmed)** *(new in V6)* |
-| 12.30 – 13.15 | Session 6 | **Symposium**: Decoding healthy living: the science of sleep, nutrition and lifestyle | Speaker and Moderator: Dr. Jitendra Nagpal, Director, Expressions India (Confirmed) · Dr. Akshay Anand, Professor, Department of Neurology, PGIMER, Chandigarh (Confirmed) · Prof. (Dr.) J. C. Suri, Sleep Studies and Disorders Specialist; Former HoD, Safdarjung Hospital and VMMC, New Delhi (Confirmed) · **Dr. Nancy Sahni, PGIMER, Chandigarh (Speaker on Nutrition) (Confirmed)** *(V6: now Confirmed; the three alternates are no longer listed)* |
-| 13.15 – 14.00 | — | Lunch | — |
-| 14.00 – 14.15 | Session 7 | **Ice-breaking Session** (followed by a briefing on the breakaway sessions) | Ms. Geeta Mehrotra and Team |
-| 14.15 – 15.00 | Session 8 | **Panel Discussion II**: The campus mental health ecosystem: challenges, opportunities and institutional responsibilities | Moderator: Dr. Parwinder Singh, IIT Ropar · Prof. (Dr.) Renu Yadav, Dean, Student Welfare, Central University of Haryana (Confirmed) · Dr. Jayanti Dutta, Professor and Programme Director, Malaviya Mission Teachers' Training Centre, Panjab University, Chandigarh (Confirmed) · Prof. Barjeev Tyagi, Dean of Students' Welfare, IIT Roorkee (Confirmed) |
-| 15.00 – 15.45 | Session 9 | **Panel Discussion III**: The impact of social media, youth psychology and digital decluttering | Moderator: Dr. Dhiraj Mahajan, IIT Ropar · **Dr. Palak Upadhyay, Department of Clinical Psychology, Dayanand Medical College & Hospital (DMC&H), Ludhiana (Confirmed)** *(new in V6; "Confirmed" is printed without brackets)* · Shri B. K. Bala Kishore, Vice President, Better Living, Searce Technologies (Confirmed) · Dr. Sujata Sriram, TISS, Mumbai (Confirmed) |
-| 15.45 – 16.00 | — | Tea Break | — |
-| 16.00 – 16.45 | Session 10 | **Four Parallel Breakaway Sessions**: Deliberation on strengthening campus well-being across HEIs | Thematic group discussions across four stakeholder groups: **Student Affairs, Faculty, Counsellors and Students** |
-| 16.45 – 17.30 | (Session 10, part 2; unnumbered in the schedule) | **Presentation of Stakeholder Deliberations**: Key outcomes and recommendations emerging from the deliberations | Short presentation (about 10 minutes) by each stakeholder group, followed by discussion |
-| 17.30 – 18.00 | — | Networking and Social Interaction | — |
-| 18.00 – 19.00 | — | Cultural Programme | — |
-| 19.00 onwards | — | Gala Dinner | — |
+| 09.30 – 10.15 | Session 1 | **Inaugural Ceremony & Launch of GURUSETU** (Digital unveiling & Short Video) | Welcome: Dr. Surya Kant Sahdeo, Nodal Officer, NWC 2026 · Prof. Rajeev Ahuja, Director, IIT Ropar · Prof. Sudhir K. Jain, Chairperson, National Committee for GURUSETU · Prof. S. Vaidhyasubramaniam, Member National Committee for GURUSETU · Dr. Jitendra Nagpal, Sr Psychiatrist & Program Director, Expressions India · Sh Syed Ekram Rizwi, Joint Secretary, Department of Higher Education · Vote of Thanks (no name given). ⚠️ **Minister and Secretary not listed. The portal keeps the V6 S1 until Surya sir confirms (see 2F).** |
+| 10.15 – 11.00 | Session 2 | **Panel Discussion on GURUSETU** *(new)* | The panel discussion will be preceded by an A/V presentation on GURUSETU · Moderator: Prof Sudarshan Iyengar, IIT Ropar · Prof. Sudhir K. Jain, Chairperson, National Committee for GURUSETU · Prof. S. Vaidhyasubramaniam, Member, National Committee for GURUSETU · Shri Devendra Kumar Sharma, Director, Department of Higher Education |
+| 11.00 – 12.00 | Session 3 | **Wellness Exhibition Tour**: Exploring institutional best practices, feedback on exhibits and submission of key learnings | — |
+| 12.00 – 12.10 | Session 4 | **Presentation on IIT Ropar's Wellness Ecosystem** | Dean, Student Affairs, IIT Ropar |
+| 12.10 – 12.25 | Session 5 | **Presentation on initiatives of Dept. Of Higher Education** | Sh Syed Ekram Rizwi, Joint Secretary / Shri Devendra Kumar Sharma, Director, Department of Higher Education |
+| 12.25 – 13.10 | Session 6 | **Panel Discussion I**: Transforming social connectedness and belongingness in the emerging well-being climate of 21st-century HEIs | Moderator: Dr. Ananya Syal, Chairperson, Student Affairs, Indian Institute of Management Amritsar · Dr. Asha Banu Soletti, Professor, Centre for Health and Mental Health, Tata Institute of Social Sciences, Mumbai · Dr. Tony Thomas, Department of Humanities and Social Sciences, IIT Roorkee |
+| 13.10 – 13.55 | Session 7 | **Symposium**: Decoding healthy living: the science of sleep, nutrition and lifestyle | Speaker and Moderator: Dr. Jitendra Nagpal, Sr Psychiatrist & Program Director, Expressions India · Dr. Akshay Anand, Professor, Department of Neurology, PGIMER, Chandigarh · Prof. (Dr.) J. C. Suri, Sleep Studies and Disorders Specialist; Former HoD, Safdarjung Hospital and VMMC, New Delhi · Dr. Nancy Sahni, PGIMER, Chandigarh (Speaker on Nutrition) |
+| 13.55 – 14.45 | — | Lunch | — |
+| 14.45 – 15.00 | Session 8 | **Ice-breaking Session** | Ms. Geeta Mehrotra and Team |
+| 15.00 – 15.45 | Session 9 | **Panel Discussion II**: The campus mental health ecosystem: challenges, opportunities and institutional responsibilities | Moderator: Dr. Parwinder Singh, IIT Ropar · Prof. (Dr.) Renu Yadav, Dean, Student Welfare, Central University of Haryana · Dr. Jayanti Dutta, Professor and Programme Director, Malaviya Mission Teachers' Training Centre, Panjab University, Chandigarh · Prof. Barjeev Tyagi, Dean of Students' Welfare, IIT Roorkee |
+| 15.45 – 16.30 | Session 10 | **Panel Discussion III**: The impact of social media, youth psychology and digital decluttering | Moderator: Dr. Dhiraj Mahajan, IIT Ropar · Dr. Palak Upadhyay, Department of Clinical Psychology, Dayanand Medical College & Hospital (DMC&H), Ludhiana · Shri B. K. Bala Kishore, Vice President, Better Living, Searce Technologies · Dr. Sujata Sriram, TISS, Mumbai |
+| 16.30 – 16.45 | — | Tea Break | — |
+| 16.45 – 17.30 | Session 11 | **Four Parallel Breakaway Sessions**: Deliberation on strengthening campus well-being across HEIs | Thematic group discussions across four stakeholder groups: Breakaway Session for Dean Student Affairs · Faculty · Counsellors · Students |
+| 17.30 – 18.15 | (Session 11, part 2) | **Presentation of Stakeholder Deliberations**: Key outcomes and recommendations emerging from the deliberations | Short presentation (about 10 minutes) by each stakeholder group, followed by discussion |
+| 18.15 – 19.00 | — | Networking and Social Interaction | — |
+| 19.00 – 20.00 | — | Cultural Programme | — |
+| 20.00 onwards | — | Gala Dinner | — |
  
-### 2B. Day 2: Monday, 7 December 2026 (as per V6; no changes from V5)
- 
+### 2B. Day 2: Monday, 7 December 2026 (as per the final programme, 1 Dec; times unchanged, sessions renumbered +1)
+
 | Time | Session | Type / Theme | Speakers / Resource persons |
 |---|---|---|---|
-| 06.30 / 07.00 | — | Yoga \| Campus Walk | — (time written as "06.30 / 07.00"; confirm which) |
-| (07.00 – 09.30) | — | *Not in the schedule. Probably breakfast/transit; confirm.* | — |
-| 09.30 – 10.00 | Session 11 | **Focused Workshop I**: Early identification and management of specific learning disabilities, substance-use prevention and related well-being concerns | Moderator: Dr. Jitendra Nagpal, Director, Expressions India (Confirmed) · Dr. Sidharth Sood, Addiction Psychiatry, New Delhi (Confirmed) · Clinical Psychologist from IIT Ropar or a participating institution (placeholder) |
-| 10.00 – 10.30 | Session 12 | **Focused Workshop II**: Predictive well-being: digital tools and biomarkers for early identification of mental health concerns | Dr. Mayuri Duggirala, Principal Scientist, Applied Behavioural Sciences Research, TCS Research (Confirmed) · Dr. Krishan Kumar Soni, PGIMER / GMCH, Chandigarh (Confirmed) |
+| 06.30 / 07.00 | — | Yoga \| Campus Walk | — |
+| 09.30 – 10.00 | Session 12 | **Focused Workshop I**: Early identification and management of specific learning disabilities, substance-use prevention and related well-being concerns | Moderator: Dr. Jitendra Nagpal, Director, Expressions India · Dr. Sidharth Sood, Addiction Psychiatry, New Delhi · Clinical Psychologist from IIT Ropar or a participating institution (placeholder, not shown) |
+| 10.00 – 10.30 | Session 13 | **Focused Workshop II**: Predictive well-being: digital tools and biomarkers for early identification of mental health concerns | Dr. Mayuri Duggirala, Principal Scientist, Applied Behavioural Sciences Research, TCS Research · Dr. Krishan Kumar Soni, PGIMER / GMCH, Chandigarh |
 | 10.30 – 10.45 | — | Tea Break | — |
-| 10.45 – 12.45 | Session 13 | **Student Presentations**: Student presentations from the Life Skills Workshop | Ms. Geeta Mehrotra and Team |
-| 12.45 – 13.15 | Session 14 | **Presentations by Three Identified CFIs**: Student well-being surveys: key findings and statistical insights | Three CFIs (not yet named) |
-| 13.15 – 14.00 | Session 15 | **Valedictory Session**: Key insights, recommendations and a roadmap for advancing institutional well-being in HEIs | Shri Devendra Kumar Sharma, Director, Department of Higher Education · Prof. Rajeev Ahuja, Director, IIT Ropar · Dr. Jitendra Nagpal, Director, Expressions India · Vote of Thanks: Dr. Suryasnata Tripathy, Coordinator, NWC 2026 |
+| 10.45 – 12.45 | Session 14 | **Student Presentations**: Student presentations from the Life Skills Workshop | Ms. Geeta Mehrotra and Team |
+| 12.45 – 13.15 | Session 15 | **Presentations by Three Identified CFIs**: Student well-being surveys: key findings and statistical insights | Three CFIs (not yet named) |
+| 13.15 – 14.00 | Session 16 | **Valedictory Session**: Key insights, recommendations and a roadmap for advancing institutional well-being in HEIs | Shri Devendra Kumar Sharma, Director, Department of Higher Education · Prof. Rajeev Ahuja, Director, IIT Ropar · Dr. Jitendra Nagpal, Director, Expressions India · Vote of Thanks: Dr. Suryasnata Tripathy, Coordinator, NWC 2026 |
 | 14.00 | — | Lunch and Networking | — |
- 
-**Session counts:** 15 numbered sessions (10 on Day 1, 5 on Day 2). By type: 1 inaugural, 1 exhibition, 2 presentations (S3, S4), 3 panels, 1 symposium, 1 ice-breaker, 1 breakaway + plenary, 2 focused workshops, 1 student presentations, 1 CFI presentations, 1 valedictory.
+
+**Session counts:** 16 numbered sessions (11 on Day 1, 5 on Day 2). Session briefs (2C) keep their V1 numbering; on the portal, brief "S2" belongs to Session 3, and so on (+1).
  
 ### 2C. Session briefs and expected outcomes (verbatim from V1, 15 Nov)
 **On the portal: the Brief only (decided 17 Nov).** Each session card shows its **Brief**, copied word for word. The **expected outcomes are kept here for reference and are not shown on the portal.** When a brief goes on the page: normalise "wellbeing" to "well-being", and write the name as **समरस्यम् 2026** (no apostrophe). Nothing else changes.
@@ -268,6 +271,21 @@ Only three speakers. Times, session numbers, titles, breaks, the notes and the s
  
 **Applied:** Figma Day 1 desktop page (design v3.3, 26 Nov). **`content.en.json`:** edits drafted 26 Nov (swap S5/S9 speaker IDs to `tony-thomas` / `palak-upadhyay`, set `nancy-sahni` to `confirmed`, remove the three alternates), waiting for Gurnoor's approval.
  
+### 2F. What changed from V6 (18 Nov) to the final programme (1 Dec)
+Source: `imgaes/NWC 2026 Programme Schedule (final, 01.12.2026).pdf`, from Dr. Surya Kant Sahdeo on 1 Dec ("timings changed, a session added after the inauguration, add speakers accordingly"). No longer marked "Tentative". Full plan: `schedule-update-plan.md`.
+
+| Change | On the portal (1 Dec) |
+|---|---|
+| **New Session 2: Panel Discussion on GURUSETU**, 10.15–11.00 (moderator Prof. Sudarshan Iyengar; Prof. Sudhir K. Jain, Prof. S. Vaidhyasubramaniam, Shri Devendra Kumar Sharma) | ✅ Added. Brief = the PDF's line "The panel discussion will be preceded by an A/V presentation on GURUSETU." No other brief exists. |
+| Day 1 times from 10.15 onwards; Sessions 2–10 → 3–11; Day 2 Sessions 11–15 → 12–16 | ✅ Applied. Session IDs renumbered to match (`s1`–`s16`, `s11-presentations`). |
+| S1 retitled "Inaugural Ceremony & Launch of GURUSETU"; new guest list; **Minister and Secretary not listed**; Welcome by Dr. Sahdeo; Vote of Thanks unnamed | ⏳ **Held.** S1 and the Day 1 dignitaries stay as V6 until Surya sir confirms the removal (question Q1 in the plan). Apply all of S1 together, never a hybrid. |
+| S5 (DoHE) presenters named: Rizwi / Sharma | ✅ Both shown. `syed-ekram-rizwi` status → `confirmed` (named in the final programme). |
+| S6 Panel I: Dr. Ananya Syal is "Moderator" (was "Speaker and Moderator") | ✅ Applied. Her designation stays "Assistant Professor in OB and HRM Area" (question Q6). |
+| S8 Ice-breaker title drops "(followed by a briefing on the breakaway sessions)" | ✅ Title applied; V1 brief unchanged (question Q8). |
+| Dr. Nagpal: "Sr Psychiatrist & Program Director" (Day 1) vs "Director" (Day 2) | Portal keeps "Director" (question Q7). |
+| "Tentative" gone from the header | ✅ `event.programmeNote` removed. |
+| New people: Prof. Sudhir K. Jain, Prof. S. Vaidhyasubramaniam (confirmed), Prof. Sudarshan Iyengar (ex officio) | ✅ Added, **no photos yet** (neutral avatar). |
+
 ## 3. People
 | Item | Status | Notes |
 |---|---|---|
@@ -288,6 +306,7 @@ Only three speakers. Times, session numbers, titles, breaks, the notes and the s
 | Dr. Suryasnata Tripathy | Coordinator, NWC 2026 | S15 vote of thanks | ex officio |
 | Dr. Parwinder Singh | IIT Ropar | S8 moderator | no status (internal) |
 | Dr. Dhiraj Mahajan | IIT Ropar | S9 moderator | no status (internal) |
+| Prof. Sudarshan Iyengar | IIT Ropar | S2 moderator (final, 1 Dec) | ex officio |
 | Clinical Psychologist (IIT Ropar or a participating institution) | Workshop resource person | S11 | placeholder, unnamed |
  
 **Ministry / Government**
@@ -297,6 +316,8 @@ Only three speakers. Times, session numbers, titles, breaks, the notes and the s
 | Ms. Deepti Gaur Mukherjee | Secretary, Department of Higher Education | S1 | **TBC** |
 | Sh Syed Ekram Rizwi | Joint Secretary, DoHE | S4 (either/or) | no status. ⚠️ check the spelling "Rizwi" vs "Rizvi" |
 | Shri Devendra Kumar Sharma | Director, Department of Higher Education | S4 (either/or), S15 | no status |
+| Prof. Sudhir K. Jain | Chairperson, National Committee for GURUSETU | S1, S2 (final, 1 Dec) | confirmed |
+| Prof. S. Vaidhyasubramaniam | Member, National Committee for GURUSETU | S1, S2 (final, 1 Dec) | confirmed |
  
 **External experts**
 | Name | Designation, institution | Session(s) | Status |
@@ -388,6 +409,7 @@ Left out on purpose: Out-Gate, Patrolling supervisor, Estate & Maintenance, Anti
 | Hosting: machine, port, nginx block, update method | ⏳ | Seniors / IT |
  
 ## 10. Open questions raised by the 17 Nov documents (to send to the Dean's office; still open after V6 unless marked)
+**1 Dec:** the final programme answers Q16 (V6 is superseded) and partly Q4 (both presenters named for the DoHE session, now Session 5; still either/or). New questions for Surya sir are in `schedule-update-plan.md` §7 (the Minister and Secretary in S1, the GURUSETU photos and designations, the S1 Vote of Thanks, Dr. Nagpal's designation, a GURUSETU panel brief).
 1. Venues/halls for each session, including the exhibition area and the 4 breakaway rooms.
 2. Yoga / Campus Walk: 06.30 or 07.00? Where does it start?
 3. Day 2, 07.00–09.30: breakfast or anything else to show?
@@ -447,6 +469,7 @@ Left out on purpose: Out-Gate, Patrolling supervisor, Estate & Maintenance, Anti
 - All drive times are estimates: verify each in Google Maps from the IIT Ropar main gate.
 - Re-check opening days and hours in the first week of December (sources: Punjab Tourism, Rupnagar and Nawanshahr district sites, Chandigarh Tourism, Haryana Tourism).
 ## Decision log
+- **1 Dec (Gurnoor):** The final programme (1 Dec PDF) replaces V6. Applied: new Session 2 (GURUSETU panel), Day 1 retiming, renumbering to 16 sessions, new speakers, Rizwi confirmed, "Tentative" note removed. **Held:** the S1 inaugural changes and the Day 1 dignitaries (Minister/Secretary removal) until Surya sir confirms. Defaults for open questions in `schedule-update-plan.md` §7.
 - **26 Nov (Gurnoor):** Programme V6 (18 Nov) replaces V5 as the source for 2A/2B. Applied in Figma (Day 1 desktop); `content.en.json` edits drafted for approval.
 - **26 Nov (Dean's office + Gurnoor):** Add an "Around IIT Ropar" band above the footer with eight places in three time groups (see §11). Bhakra Dam and the Rose Garden dropped; Capitol Complex, Ropar Wetland and Morni Hills added. Each card carries one clickable Google Maps link only; no embedded maps or directions.
 - **17 Nov (Gurnoor):** The portal shows each session's **brief only**, copied word for word from the V1 Session Briefs (only "wellbeing" → "well-being" and the name without the apostrophe). **Expected outcomes are not shown.** All session content on the portal comes word for word from the Dean's office docs; nothing from other sources.
@@ -457,6 +480,7 @@ Left out on purpose: Out-Gate, Patrolling supervisor, Estate & Maintenance, Anti
 - **17 Nov:** Theme line updated to "Mental Wellness, Social Harmony and Collective Development" (from the Dean's office programme schedule V5 and session briefs V1).
 - **17 Nov (Dean):** "Key speakers" → "Speakers"; "Plan your visit / Getting to IIT Ropar" section removed; IIT Ropar gate pillars added to the hero.
 ## Change log
+- **1 Dec:** Final programme logged (sources, §2 header, 2A, 2B, new 2F, 3A roster, §10 note, spelling note above the ROOT block). `content.en.json` and tests updated to match.
 - **26 Nov:** Programme updated to V6: sources list, 2A (S5, S6, S9 copied exactly from V6), 2B, new 2E (V5 → V6 changes), 3A roster and counts; Q7 answered, Q16 added. §3 gains the photo status and a designation-wording check.
 - **26 Nov:** Added §11 Around IIT Ropar (agreed content, placement, Google Maps link instructions, JSON shape, checks).
 - **17 Nov:** Briefs-only decision recorded in every project doc. Figma (Day 1 and Day 2 desktop pages): every session card shows its verbatim brief and V5 people; titles, times and names copied from 2A/2B (incl. "Shri Prahlad Joshi" and the V5 statuses); day-theme line hidden; footnote "Programme is tentative and subject to change."
