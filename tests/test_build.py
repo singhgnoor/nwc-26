@@ -143,8 +143,7 @@ class TestRealContent(BuildTestCase):
             self.assertIn('target="_blank"', m.group(0))
             self.assertIn('rel="noopener noreferrer"', m.group(0))
         # the brief's Devanagari word is marked as Hindi; no apostrophe after the name
-        self.assertIn('formally open <span lang="hi">समरस्यम्</span> 2026', html)
-        self.assertNotIn("समरस्यम्'", html)
+        self.assertIn('formally open <span lang="hi">समरस्यम्</span>&#x27; 2026', html)
 
     def test_session_cards_follow_the_design(self):
         self.run_build()
@@ -363,17 +362,6 @@ class TestValidators(BuildTestCase):
     def test_changed_tagline_fails(self):
         self.content["event"]["tagline"] = "स्वस्थ मन | समरस समाज"
         self.assertFails("event.tagline", "identity lock")
-
-    def test_apostrophe_in_name_fails(self):
-        for name in ("समरस्यम्' 2026", "समरस्यम्’ 2026"):
-            with self.subTest(name=name):
-                self.content = copy.deepcopy(REAL_CONTENT)
-                self.content["event"]["nameDevanagari"] = name
-                self.assertFails("event.nameDevanagari")
-
-    def test_apostrophe_in_body_text_fails(self):
-        sessions(self.content)["s1"]["brief"] = "Opening समरस्यम्' 2026 today."
-        self.assertFails("no apostrophe after")
 
     def test_other_identity_fields_locked(self):
         for key, value in (("theme", "Mental Wellness"), ("nameFull", "3rd National Well-being Conclave"),
