@@ -275,7 +275,8 @@
           "speakers": [
             "pralhad-joshi",
             "deepti-gaur-mukerjee",
-            "rajeev-ahuja"
+            "rajeev-ahuja",
+            "sudhir-k-jain"
           ],
           "voteOfThanks": "surya-kant-sahdeo"
         },
@@ -291,7 +292,9 @@
           "speakers": [
             "sudhir-k-jain",
             "s-vaidhyasubramaniam",
-            "devendra-kumar-sharma"
+            "devendra-kumar-sharma",
+            "neeldhara-misra",
+            "m-thenmozhi"
           ]
         },
         {
@@ -656,6 +659,22 @@
       "institution": "National Committee for GURUSETU",
       "status": "confirmed",
       "photo": "img/speakers/sudhir-k-jain-352.webp",
+      "bio": null
+    },
+    "neeldhara-misra": {
+      "name": "Prof. Neeldhara Misra",
+      "designation": null,
+      "institution": "IIT Gandhinagar",
+      "status": "confirmed",
+      "photo": null,
+      "bio": null
+    },
+    "m-thenmozhi": {
+      "name": "Prof. M. Thenmozhi",
+      "designation": null,
+      "institution": "IIT Madras",
+      "status": "confirmed",
+      "photo": null,
       "bio": null
     },
     "s-vaidhyasubramaniam": {

@@ -165,7 +165,7 @@ class TestRealContent(BuildTestCase):
         html = self.page()
         day1 = html[html.index('id="speakers-day1"'):html.index('id="speakers-day2"')]
         day2 = html[html.index('id="speakers-day2"'):html.index("</section>", html.index('id="speakers-day2"'))]
-        self.assertEqual(day1.count('class="speaker"'), 21)
+        self.assertEqual(day1.count('class="speaker"'), 23)
         self.assertEqual(day2.count('class="speaker"'), 4)
         self.assertIn("Inaugural Ceremony", day1)
         self.assertIn("Valedictory Session", day2)
