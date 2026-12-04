@@ -408,7 +408,7 @@
           "moderator": "dhiraj-mahajan",
           "speakers": [
             "palak-upadhyay",
-            "b-k-bala-kishore",
+            "mahima-sahi",
             "sujata-sriram"
           ]
         },
@@ -770,13 +770,13 @@
       "photo": "img/speakers/palak-upadhyay-352.webp",
       "bio": null
     },
-    "b-k-bala-kishore": {
-      "name": "Shri B. K. Bala Kishore",
-      "designation": "Vice President, Better Living",
-      "institution": "Searce Technologies",
+    "mahima-sahi": {
+      "name": "Dr. Mahima Sahi",
+      "designation": "Clinical Director",
+      "institution": "eMBrace",
       "status": "confirmed",
-      "photo": "img/speakers/b-k-bala-kishore-352.webp",
-      "bio": null
+      "photo": "img/speakers/mahima-sahi-352.webp",
+      "bio": "Researcher, educator and mental health advisor with a PhD in Clinical Psychology from Panjab University, whose doctoral research examined problematic and non-problematic online gaming. She has over a decade of experience across psychological research, digital mental health and organisational wellbeing, 4,000+ clinical hours across 11+ countries, and 20+ peer-reviewed publications on psychology and digital environments. Previously Co-founder and Chief Psychologist at heyy, a Singapore-based digital mental health platform."
     },
     "sujata-sriram": {
       "name": "Dr. Sujata Sriram",
