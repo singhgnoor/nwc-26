@@ -126,7 +126,8 @@ class TestRealContent(BuildTestCase):
         self.assertIn("20.00</time> <span class=\"rail__onwards\">onwards", html)
         self.assertIn(">06.30 / 07.00</time>", html)
         self.assertIn(">Coming soon<", html)
-        self.assertIn("Opens on 7 December, after the valedictory session", html)
+        self.assertIn('href="https://forms.gle/sDWgnzYLSWwbK5xLA"', html)
+        self.assertIn('class="fb-open__qr"', html)
         self.assertIn('href="tel:18008914416"', html)
         self.assertIn('href="tel:+911881232505"', html)  # Conclave Helpdesk
         self.assertIn('href="mailto:nwc@iitrpr.ac.in"', html)

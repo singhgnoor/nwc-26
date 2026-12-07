@@ -887,9 +887,9 @@
     "items": []
   },
   "feedback": {
-    "status": "closed",
-    "formUrl": null,
-    "qr": null
+    "status": "open",
+    "formUrl": "https://forms.gle/sDWgnzYLSWwbK5xLA",
+    "qr": "img/feedback-qr.png"
   },
   "contact": {
     "team": "Organising Team",
